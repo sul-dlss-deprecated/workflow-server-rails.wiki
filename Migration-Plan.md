@@ -17,7 +17,9 @@
    - See https://github.com/sul-dlss/workflow-archiver/blob/5f0cb9b2282fb837b5b5accd72b72b3dc2882040/lib/dor/workflow_archiver.rb#L28
 1. Then query all the rows matching that druid from the legacy `workflow` table, and insert them into the `workflows` table with the version we got from dor-services-app.
    - See https://github.com/sul-dlss/workflow-archiver/blob/5f0cb9b2282fb837b5b5accd72b72b3dc2882040/lib/dor/workflow_archiver.rb#L127-L139
-1. Update the archive action from dor-services-app (called from https://github.com/sul-dlss/dor-services/blob/517c9f147c51ec852fcc28c831ceddb860619a0d/lib/dor/services/merge_service.rb#L73)
+1. Update the archive action from dor-services-app
+   - I think this can be a no-op, and eventually be removed.
+   - called from https://github.com/sul-dlss/dor-services/blob/517c9f147c51ec852fcc28c831ceddb860619a0d/lib/dor/services/merge_service.rb#L73)
    - https://github.com/sul-dlss/dor-services-app/blob/094f1dce407f6f6d5d4acecb95ff7d074c027d31/app/controllers/workflows_controller.rb#L8-L13
 1. Update the sul-lyberservices-* proxy to point at the new workflow service.
 1. Decommission workflow-archiver-job and deprecate workflow-archiver
