@@ -16,3 +16,4 @@
    -  `version = dor_conn.get("/v1/objects/#{druid}/versions/current").body`
    - See https://github.com/sul-dlss/workflow-archiver/blob/5f0cb9b2282fb837b5b5accd72b72b3dc2882040/lib/dor/workflow_archiver.rb#L28
 1. Then query all the rows matching that druid from the legacy `workflow` table, and insert them into the `workflows` table with the version we got from dor-services-app.
+   - See https://github.com/sul-dlss/workflow-archiver/blob/5f0cb9b2282fb837b5b5accd72b72b3dc2882040/lib/dor/workflow_archiver.rb#L127-L139
