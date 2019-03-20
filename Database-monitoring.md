@@ -31,3 +31,8 @@ SELECT blocked_locks.pid     AS blocked_pid,
    WHERE blocked_activity.usename = 'workflow'
       AND NOT blocked_locks.GRANTED;
 ```
+
+And you can kill processes:
+```
+SELECT pg_terminate_backend(PID);
+```
