@@ -17,7 +17,7 @@ WorkflowStep.where(druid: druid,  workflow: 'accessionWF', process: 'sdr-ingest-
 Here we can see there are two steps for version 2.
 
 Now we see if there are any other duplicate steps in that version. In the case below, there's a whole duplicate workflow.
-```
+```ruby
 WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: 2).order(:process, :id).pluck(:version, :process, :id)
 => [[2, "content-metadata", 84412712],
  [2, "content-metadata", 84413305],
@@ -48,7 +48,7 @@ WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: 2).order(:pr
 ```
 
 We can remove the second copy of each step:
-```
+```ruby
 WorkflowStep.find(84413305, 84413303, 84413325, 84413316, 84413314, 84413309, 84413323, 84413304, 84413320, 84413318, 84413311, 84413302, 84413306).map(&:destroy)
 ```
 
