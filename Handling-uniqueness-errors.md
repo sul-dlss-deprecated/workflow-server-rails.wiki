@@ -67,6 +67,8 @@ ids.each { |id| WorkflowStep.find(id).destroy }
 And finally, go back to https://robot-console-prod.stanford.edu/failed and retry the step.
 
 
+## A smarter way:
+
 ```ruby
 def duplicate_version(druid)
   versions = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', process: 'sdr-ingest-transfer').order(:id).pluck(:version)
