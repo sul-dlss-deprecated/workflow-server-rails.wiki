@@ -48,8 +48,19 @@ WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: 2).order(:pr
 ```
 
 We can remove the second copy of each step:
+
+approach 1:
+
 ```ruby
 WorkflowStep.find(84413305, 84413303, 84413325, 84413316, 84413314, 84413309, 84413323, 84413304, 84413320, 84413318, 84413311, 84413302, 84413306).map(&:destroy)
+```
+
+approach 2:
+note the id for the second start accession (84413302 in the example)
+
+```ruby
+ids = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: 2).where("id >= ?", 84413302).order(:id).pluck(:id).flatten
+ids.each { |id| WorkflowStep.find(id).destroy }
 ```
 
 And finally, go back to https://robot-console-prod.stanford.edu/failed and retry the step.
