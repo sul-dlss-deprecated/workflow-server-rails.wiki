@@ -75,6 +75,8 @@ end
 
 def check(druid)
   version = duplicate_version(druid)
+  return 'no duplicates found' unless version
+
   steps = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: version).order(:process, :id).pluck(:process, :id)
   # Double checking here.
   steps.group_by(&:first).each do |process, steps_for_process|
