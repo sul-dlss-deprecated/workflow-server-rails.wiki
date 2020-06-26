@@ -75,7 +75,7 @@ end
 
 def check(druid)
   version = duplicate_version(druid)
-  steps = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: ).order(:process, :id).pluck(:process, :id)
+  steps = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: version).order(:process, :id).pluck(:process, :id)
   # Double checking here.
   steps.group_by(&:first).each do |process, steps_for_process|
     raise "There are #{steps_for_process.count} steps for #{process}" unless steps_for_process.size == 2
