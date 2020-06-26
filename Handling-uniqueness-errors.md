@@ -65,3 +65,24 @@ ids.each { |id| WorkflowStep.find(id).destroy }
 ```
 
 And finally, go back to https://robot-console-prod.stanford.edu/failed and retry the step.
+
+
+```ruby
+def duplicate_version(druid)
+  versions = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', process: 'sdr-ingest-transfer').order(:id).pluck(:version)
+  versions.detect{ |e| versions.count(e) > 1 }
+end
+
+def check(druid)
+  version = duplicate_version(druid)
+  steps = WorkflowStep.where(druid: druid,  workflow: 'accessionWF', version: ).order(:process, :id).pluck(:process, :id)
+  # Double checking here.
+  steps.group_by(&:first).each do |process, steps_for_process|
+    raise "There are #{steps_for_process.count} steps for #{process}" unless steps_for_process.size == 2
+
+    puts "Deleting #{steps_for_process.last.last}"
+    WorkflowStep.find(steps_for_process.last.last).destroy
+  end
+  puts "Removed duplicate workflow for #{druid} #{version}"
+end
+```
