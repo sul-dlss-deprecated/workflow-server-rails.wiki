@@ -3,11 +3,11 @@ e.g. https://app.honeybadger.io/projects/58890/faults/64252829#notice-summary
 This usually happens for `preservationIngestWF transfer-object` step  or for `accessionWF publish` step.
 
 These can be caused by 
-A. a step that is taking a loooooooong time to execute, per workflow server 
-B. the step is restarted over and over again
-C. workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
+- A. a step that is taking a loooooooong time to execute, per workflow server 
+- B. the step is restarted over and over again
+- C. workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
 
-## a. the step is still running
+## A.the step is still running
 
 ### How do we know we are in this situation?
 
@@ -22,14 +22,14 @@ C. workflow service never received the "completed" signal (or other indication t
     - stop it by killing the forked resque worker running the job, and then enqueuing it.  (See instructions for enqueuing workflow-step in C. below)
 
 
-## B. the step is restarted over and over again
+## B. The step is restarted over and over again
 
 ### How do we know we are in this situation?
 
 ### How do we address this situation?
 
 
-## C. workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
+## C. Workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
 
 This can happen when the robot can't reach the workflow server to signal the step completed.  Maybe there was a network outage or some other issue along those lines.
 
