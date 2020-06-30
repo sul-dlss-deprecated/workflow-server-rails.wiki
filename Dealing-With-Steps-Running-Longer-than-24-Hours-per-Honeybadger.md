@@ -26,7 +26,11 @@ These can be caused by
 
 ### How do we know we are in this situation?
 
+Look in the sidekiq console on dor-services-app and see if the step is repeating.  See if there are associated errors in Honeybadger that would cause the job to repeat. 
+
 ### How do we address this situation?
+
+Fix the problem that is causing the job to fail and let sidekiq retry again.
 
 
 ## C. Workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
