@@ -5,10 +5,10 @@ This usually happens for `preservationIngestWF transfer-object` step  or for `ac
 These can be caused by 
 A. a step that is taking a loooooooong time to execute, per workflow server 
 B. the step being restarted over and over again
-C. workflow service never having received the "completed" signal or other indication that the step has stopped actively processing.
+C. workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
 
 
-## workflow service never having received the "completed" signal or other indication that the step has stopped actively processing
+## workflow service never received the "completed" signal (or other indication that the step has stopped actively processing).
 
 Solution: enqueue the workflow step afresh.
 
