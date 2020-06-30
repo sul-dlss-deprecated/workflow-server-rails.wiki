@@ -8,13 +8,13 @@ B. the step being restarted over and over again
 C. workflow service never having received the "completed" signal or other indication that the step has stopped actively processing.
 
 
-### workflow service never having received the "completed" signal or other indication that the step has stopped actively processing
+## workflow service never having received the "completed" signal or other indication that the step has stopped actively processing
 
 Solution: enqueue the workflow step afresh.
 
-How do we know we are in this situation?
+### How do we know we are in this situation?
 
-How do we address this situation?
+### How do we address this situation?
 
 From rails console on workflow-server:
 
