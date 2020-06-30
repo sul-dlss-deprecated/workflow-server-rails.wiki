@@ -52,6 +52,10 @@ One way:
 
 Often easiest in Argo:
 
+![argo item view workflow steps](https://user-images.githubusercontent.com/96775/86164187-34c77800-bac6-11ea-90fa-7d52ef8cd339.png)
+
+![argo item workflow view showing completed step](https://user-images.githubusercontent.com/96775/86164217-3d1fb300-bac6-11ea-8391-a641ac8f027d.png)
+
 
 4. If it errors, treat it like any other step error -- does it need SDR manager attention?  Can you fix it?  Etc.
 
