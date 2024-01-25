@@ -1,4 +1,4 @@
-## Workflows and the Argo UI
+## Workflow changes and the Argo UI
 
 Workflows can change over time as new robot steps are added or removed. The workflow database records the entire history of workflow steps for each druid, including steps that are no longer included in current workflow definitions. Argo has UI features that display workflow progress, but Argo only displays the steps that correspond to the current definitions of each workflow. 
 
