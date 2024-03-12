@@ -25,6 +25,7 @@ There are two choices for handling druids that have active workflows:
 1. Get the druid out of the active workflow by whatever strategy is appropriate. This could mean fixing errors, manually marking the workflow steps as complete (not always a possibility), or other more drastic measures. Once the workflow is no longer active, the druid will be in the category of "statuses that do not require remediation" described below under the next heading.
 2. Modify the workflow steps for that druid in the workflow database itself.
   - If adding a workflow step to the definition, it also must be added to the workflow database for all druids with that workflow in progress.
+     - [How to add a missing workflow step](https://github.com/sul-dlss/workflow-server-rails/wiki/How-to-add-missing-workflow-steps)
   - If removing a workflow step from the definition, the step does not necessarily have to be removed from the workflow database. But it does have to be set to a status of "skipped" or "completed". Otherwise the workflow will remain "active" even if all other steps are completed.
 
 Be careful when modifying the workflows for the druid. It should only be necessary to modify the workflow steps corresponding to the current version of the druid. Do not modify workflow steps corresponding to previous versions of the druid.
